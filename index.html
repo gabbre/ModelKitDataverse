@@ -349,6 +349,72 @@ html[data-skin="ibrido"] #photoPanel{background:var(--b1);border:1px solid var(-
 html[data-skin="ibrido"] #vImg,html[data-skin="ibrido"] #dlg .preview{border-radius:3px 15px 3px 15px}
 html[data-skin="ibrido"] .empty{text-transform:uppercase;letter-spacing:.1em}
 
+/* ---------- GUNDAM (corazza Mobile Suit / Ver.Ka) ---------- */
+html[data-skin="gundam"]{--bg:#eef0f3;--surface:#ffffff;--text:#141923;--muted:#525e73;--border:#cfd6e0;--accent:#164eb8;--accent-text:#ffffff;--danger:#cf222e;--b1:#e5e9f0;--b2:#dce8fb;--b3:#d8f5ea;--b4:#fef0c7;--g-red:#cf222e;--g-gold:#eab308;--g-sensor:#00b887;--lip:#c7d0dd;--sh:rgba(16,24,40,.08);--sh-h:rgba(16,24,40,.16);--st-ord:#5f43b2;--st-box:#164eb8;--st-wip:#9a6700;--st-done:#0a7d5c;--st-wish:#cf222e;--mono:ui-monospace,"Cascadia Mono","SFMono-Regular",Consolas,monospace}
+@media (prefers-color-scheme:dark){html[data-skin="gundam"]:not([data-theme="light"]){--bg:#0d1118;--surface:#161c27;--text:#edf2f9;--muted:#92a0b8;--border:#2b3547;--accent:#4c96ff;--accent-text:#071224;--danger:#ff6b72;--b1:#1f2736;--b2:#162a4a;--b3:#103329;--b4:#3a2c0c;--g-red:#e02d38;--g-gold:#f5c42f;--g-sensor:#2ee8b5;--lip:#090c12;--sh:rgba(0,0,0,.32);--sh-h:rgba(0,0,0,.52);--st-ord:#b79af0;--st-box:#60a5fa;--st-wip:#f5c42f;--st-done:#2ee8b5;--st-wish:#ff7b82}}
+html[data-skin="gundam"][data-theme="dark"]{--bg:#0d1118;--surface:#161c27;--text:#edf2f9;--muted:#92a0b8;--border:#2b3547;--accent:#4c96ff;--accent-text:#071224;--danger:#ff6b72;--b1:#1f2736;--b2:#162a4a;--b3:#103329;--b4:#3a2c0c;--g-red:#e02d38;--g-gold:#f5c42f;--g-sensor:#2ee8b5;--lip:#090c12;--sh:rgba(0,0,0,.32);--sh-h:rgba(0,0,0,.52);--st-ord:#b79af0;--st-box:#60a5fa;--st-wip:#f5c42f;--st-done:#2ee8b5;--st-wish:#ff7b82}
+html[data-skin="gundam"] body{min-height:100vh;font-family:"Segoe UI",Inter,-apple-system,Roboto,"Helvetica Neue",system-ui,sans-serif;background-image:radial-gradient(920px 380px at 14% -6%,color-mix(in srgb,var(--accent) 11%,transparent),transparent 72%),radial-gradient(640px 300px at 92% 0%,color-mix(in srgb,var(--g-sensor) 7%,transparent),transparent 68%),linear-gradient(180deg,color-mix(in srgb,var(--surface) 45%,transparent) 0%,transparent 320px);background-repeat:no-repeat;background-size:auto}
+html[data-skin="gundam"] .top{background:linear-gradient(90deg,var(--accent) 0 46%,var(--surface) 46% 47%,var(--g-red) 47% 72%,var(--surface) 72% 73%,var(--g-gold) 73% 89%,var(--surface) 89% 90%,var(--g-sensor) 90% 100%) top/100% 5px no-repeat,var(--surface);border:1px solid var(--border);border-radius:8px;padding:16px 18px 13px;box-shadow:inset 0 -2px 0 var(--lip),0 8px 24px var(--sh)}
+html[data-skin="gundam"] .top h1{text-transform:uppercase;letter-spacing:.04em;font-weight:800;font-size:1.48rem}
+html[data-skin="gundam"] .top h1::after{content:"RX-DB";font-family:var(--mono);font-size:.62rem;font-weight:700;letter-spacing:.12em;padding:2px 7px 2px 6px;border:1px solid var(--border);border-left:3px solid var(--g-red);border-radius:3px;background:var(--b1);color:var(--muted);line-height:1.3}
+html[data-skin="gundam"] img.logo{width:46px;height:46px;filter:drop-shadow(0 2px 7px color-mix(in srgb,var(--g-sensor) 32%,rgba(0,0,0,.22)))}
+html[data-skin="gundam"] .stats{margin:14px 0 12px}
+html[data-skin="gundam"] .pill{background:var(--surface);border:1px solid var(--border);border-radius:5px;padding:5px 12px;font-size:.77rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);box-shadow:inset 0 -2px 0 var(--lip)}
+html[data-skin="gundam"] .pill b{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:.92rem;color:var(--text);margin-right:2px}
+html[data-skin="gundam"] .pill:hover{border-color:var(--accent);color:var(--text);background:var(--b1)}
+html[data-skin="gundam"] .pill.on{background:var(--accent);border-color:var(--accent);color:var(--accent-text);box-shadow:inset 0 -3px 0 var(--g-gold),0 4px 12px color-mix(in srgb,var(--accent) 28%,transparent)}
+html[data-skin="gundam"] .pill.on:hover{background:var(--accent);color:var(--accent-text);filter:brightness(1.06)}
+html[data-skin="gundam"] .pill.on b{color:var(--accent-text)}
+html[data-skin="gundam"] .pill.boot{background:#141923;color:#f5c42f;border-color:#f5c42f;box-shadow:none}
+html[data-skin="gundam"] .upd{font-family:var(--mono);font-size:.75rem;letter-spacing:.03em;margin:-2px 0 12px}
+html[data-skin="gundam"] .bar{background:var(--surface);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:8px;padding:10px;box-shadow:inset 0 -2px 0 var(--lip),0 4px 16px var(--sh)}
+html[data-skin="gundam"] input:not([type=checkbox]),html[data-skin="gundam"] select,html[data-skin="gundam"] textarea{border:1px solid var(--border);border-radius:5px;background-color:var(--b1);transition:border-color .15s,box-shadow .15s,background-color .15s}
+html[data-skin="gundam"] input:not([type=checkbox]):focus,html[data-skin="gundam"] select:focus,html[data-skin="gundam"] textarea:focus{border-color:var(--accent);background-color:var(--surface);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+html[data-skin="gundam"] button,html[data-skin="gundam"] a.btn{border:1px solid var(--border);border-radius:5px;background:var(--surface);color:var(--text);font-weight:700;font-size:.8rem;letter-spacing:.04em;text-transform:uppercase;box-shadow:inset 0 -2px 0 var(--lip)}
+html[data-skin="gundam"] button:hover,html[data-skin="gundam"] a.btn:hover{background:var(--b1);border-color:var(--accent);color:var(--accent)}
+html[data-skin="gundam"] button:active,html[data-skin="gundam"] a.btn:active{transform:translateY(1px);box-shadow:none}
+html[data-skin="gundam"] button.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-text);box-shadow:inset 4px 0 0 var(--g-gold),inset 0 -2px 0 rgba(0,0,0,.22),0 3px 12px color-mix(in srgb,var(--accent) 30%,transparent)}
+html[data-skin="gundam"] button.primary:hover{background:var(--accent);color:var(--accent-text);filter:brightness(1.08);transform:translateY(-1px)}
+html[data-skin="gundam"] button.primary:active{transform:translateY(1px);box-shadow:inset 4px 0 0 var(--g-gold)}
+html[data-skin="gundam"] button.danger{border-color:color-mix(in srgb,var(--danger) 55%,var(--border));color:var(--danger)}
+html[data-skin="gundam"] button.danger:hover{background:var(--g-red);border-color:var(--g-red);color:#fff}
+html[data-skin="gundam"] .chips button{font-family:var(--mono);text-transform:none;letter-spacing:.02em;font-size:.76rem;font-weight:600;padding:3px 8px;border-radius:4px;background:var(--b1);box-shadow:none}
+html[data-skin="gundam"] .chips button:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+html[data-skin="gundam"] .grid{gap:18px;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+html[data-skin="gundam"] .card{position:relative;background:var(--surface);border:1px solid var(--border);border-radius:7px;box-shadow:inset 0 -3px 0 var(--lip),0 2px 8px var(--sh);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+html[data-skin="gundam"] .card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;z-index:4;background:linear-gradient(90deg,var(--accent) 0 46%,var(--surface) 46% 47.5%,var(--g-red) 47.5% 74%,var(--surface) 74% 75.5%,var(--g-gold) 75.5% 90%,var(--surface) 90% 91.5%,var(--g-sensor) 91.5% 100%)}
+html[data-skin="gundam"] .card:hover{transform:translateY(-4px);border-color:var(--accent);box-shadow:inset 0 -3px 0 var(--accent),0 14px 30px var(--sh-h)}
+html[data-skin="gundam"] .card .img{aspect-ratio:4/3;margin:4px 0 0;border-bottom:1px solid var(--border);background:linear-gradient(155deg,var(--b1),color-mix(in srgb,var(--border) 42%,var(--b1)))}
+html[data-skin="gundam"] .card .img::after{content:"";position:absolute;inset:7px;pointer-events:none;z-index:3;opacity:0;transition:opacity .2s ease;background:linear-gradient(var(--g-sensor),var(--g-sensor)) top left/12px 2px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) top left/2px 12px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) top right/12px 2px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) top right/2px 12px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) bottom left/12px 2px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) bottom left/2px 12px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) bottom right/12px 2px no-repeat,linear-gradient(var(--g-sensor),var(--g-sensor)) bottom right/2px 12px no-repeat}
+html[data-skin="gundam"] .card:hover .img::after,html[data-skin="gundam"] .card:focus-visible .img::after{opacity:.95}
+html[data-skin="gundam"] .card:hover img{transform:scale(1.03)}
+html[data-skin="gundam"] .scale{z-index:4;top:8px;left:8px;border-radius:3px;background:rgba(18,23,34,.9);color:#f4f7fc;border:1px solid rgba(255,255,255,.14);border-left:3px solid var(--g-gold);font-family:var(--mono);font-size:.72rem;font-weight:700;letter-spacing:.04em;padding:2px 8px 2px 7px;box-shadow:0 2px 6px rgba(0,0,0,.32)}
+html[data-skin="gundam"] .scale.grade{left:auto;right:8px;background:var(--g-red);color:#fff;border:1px solid rgba(255,255,255,.22);font-family:var(--mono);font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:2px 8px;box-shadow:0 2px 6px rgba(207,34,46,.4)}
+html[data-skin="gundam"] .bootleg{background:#141923;color:#f5c42f;border:1px solid #f5c42f;border-radius:3px;font-family:var(--mono);font-size:.64rem;font-weight:800;letter-spacing:.08em;padding:2px 7px;box-shadow:0 2px 6px rgba(0,0,0,.45)}
+html[data-skin="gundam"] .card .body{padding:11px 13px 13px;gap:4px}
+html[data-skin="gundam"] .brand{font-family:var(--mono);font-size:.68rem;font-weight:700;letter-spacing:.08em;color:var(--accent)}
+html[data-skin="gundam"] .name{font-weight:750;font-size:.96rem;line-height:1.26;letter-spacing:-.01em}
+html[data-skin="gundam"] .meta{font-size:.79rem}
+html[data-skin="gundam"] .foot{padding-top:8px;border-top:1px solid color-mix(in srgb,var(--border) 70%,transparent)}
+html[data-skin="gundam"] .badge{border-radius:3px;border:1px solid color-mix(in srgb,currentColor 28%,transparent);border-left:3px solid currentColor;background:color-mix(in srgb,currentColor 10%,var(--surface));font-family:var(--mono);font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px 3px 7px;margin-top:0}
+html[data-skin="gundam"] .badge .ic{color:inherit}
+html[data-skin="gundam"] .s-ordinato{color:var(--st-ord)}html[data-skin="gundam"] .s-scatola{color:var(--st-box)}html[data-skin="gundam"] .s-costruzione{color:var(--st-wip)}html[data-skin="gundam"] .s-finito{color:var(--st-done)}html[data-skin="gundam"] .s-wishlist{color:var(--st-wish)}
+html[data-skin="gundam"] .editbtn{width:28px;height:28px;border-radius:4px;border:1px solid var(--border);background:var(--b1);color:var(--muted);box-shadow:none}
+html[data-skin="gundam"] .editbtn:hover{background:var(--accent);border-color:var(--accent);color:var(--accent-text)}
+html[data-skin="gundam"] dialog{background:linear-gradient(90deg,var(--accent) 0 46%,var(--surface) 46% 47%,var(--g-red) 47% 72%,var(--surface) 72% 73%,var(--g-gold) 73% 89%,var(--surface) 89% 90%,var(--g-sensor) 90% 100%) top/100% 5px no-repeat local,var(--surface);border:1px solid var(--border);border-radius:10px;padding-top:22px;box-shadow:inset 0 -3px 0 var(--lip),0 24px 64px rgba(8,12,22,.48)}
+html[data-skin="gundam"] #dlg,html[data-skin="gundam"] #dView{padding-top:20px}
+html[data-skin="gundam"] dialog::backdrop{background:rgba(8,12,20,.64);backdrop-filter:blur(5px)}
+html[data-skin="gundam"] dialog h2,html[data-skin="gundam"] #dView .vname{text-transform:uppercase;letter-spacing:.04em;font-weight:800}
+html[data-skin="gundam"] dialog h2::before,html[data-skin="gundam"] #dView .vname::before{content:"";display:inline-block;width:4px;height:.95em;background:linear-gradient(180deg,var(--accent) 0 55%,var(--g-red) 55% 100%);border-radius:1px;margin-right:9px;vertical-align:-.12em}
+html[data-skin="gundam"] #dView .vlabel{font-family:var(--mono);font-size:.7rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+html[data-skin="gundam"] #dView .vtags .pill{padding:3px 10px;font-family:var(--mono);font-size:.72rem}
+html[data-skin="gundam"] #photoPanel{background:var(--b1);border:1px solid var(--border);border-radius:7px}
+html[data-skin="gundam"] #vImg,html[data-skin="gundam"] #dlg .preview{border-radius:5px;border:1px solid var(--border)}
+html[data-skin="gundam"] .empty{background:color-mix(in srgb,var(--surface) 65%,transparent);border:1px dashed var(--border);border-radius:8px;font-weight:600;letter-spacing:.03em}
+html[data-skin="gundam"] #lockF{background:linear-gradient(90deg,var(--accent) 0 46%,var(--surface) 46% 47%,var(--g-red) 47% 72%,var(--surface) 72% 73%,var(--g-gold) 73% 89%,var(--surface) 89% 90%,var(--g-sensor) 90% 100%) top/100% 5px no-repeat,var(--surface);border:1px solid var(--border);border-radius:10px;padding:28px 22px 22px;box-shadow:inset 0 -3px 0 var(--lip),0 16px 44px var(--sh)}
+html[data-skin="gundam"] #lockF h1{text-transform:uppercase;letter-spacing:.08em;font-weight:800}
+html[data-skin="gundam"] .lockimg{filter:drop-shadow(0 4px 12px color-mix(in srgb,var(--g-sensor) 35%,rgba(0,0,0,.22)))}
+
 /* ---- telefono: due colonne compatte o lista, filtri richiudibili ---- */
 #bView,#bFilt{display:none}
 @media (max-width:600px){
@@ -399,6 +465,22 @@ html[data-skin] .top #bAdd{position:fixed;right:16px;bottom:calc(16px + env(safe
 html[data-skin] dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-width:1px 0 0;border-radius:22px 22px 0 0;padding:16px 16px 0}
 html[data-skin="mecha"] dialog{border-radius:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
 #dlg,#dView{width:100%;max-height:92dvh;padding:16px 16px 0}
+html[data-skin="gundam"] .top{padding:13px 10px 10px}
+html[data-skin="gundam"] .top h1::after{display:none}
+html[data-skin="gundam"] .top .row{gap:5px}
+html[data-skin="gundam"] .top .row>*{font-size:.68rem;padding:6px 6px;min-width:0;text-transform:none;letter-spacing:0}
+html[data-skin="gundam"] .top .row>#skinSel{padding-right:20px;background-position:right 5px center!important;background-size:12px!important}
+html[data-skin="gundam"] .top .row .ic{width:.92em;height:.92em;margin-right:.25em}
+html[data-skin="gundam"] .card .img{margin:4px 0 0;border-radius:0}
+html[data-skin="gundam"] .scale{left:5px;padding:2px 6px 2px 5px}
+html[data-skin="gundam"] .scale.grade{right:5px;left:auto;padding:2px 6px}
+html[data-skin="gundam"] body.vlist .card .img{margin:6px 6px 6px 10px;border-radius:4px;border:1px solid var(--border)}
+html[data-skin="gundam"] body.vlist .card::before{background:linear-gradient(180deg,var(--accent) 0 46%,var(--surface) 46% 47.5%,var(--g-red) 47.5% 74%,var(--surface) 74% 75.5%,var(--g-gold) 75.5% 90%,var(--surface) 90% 91.5%,var(--g-sensor) 91.5% 100%)}
+html[data-skin="gundam"] body.vlist .scale{left:3px}
+html[data-skin="gundam"] body.vlist .scale.grade{right:3px;left:auto}
+html[data-skin="gundam"] dialog{border-radius:14px 14px 0 0;padding-top:20px}
+html[data-skin="gundam"] #dlg,html[data-skin="gundam"] #dView{padding-top:20px}
+html[data-skin="gundam"] #bFilt.on{background:color-mix(in srgb,var(--accent) 14%,var(--surface));border-color:var(--accent);color:var(--accent)}
 html[data-skin] dialog .actions{position:sticky;bottom:0;z-index:3;margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border)}
 /* 16px: sotto questa misura iPhone ingrandisce la pagina quando si scrive */
 #dlg input,#dlg select,#dlg textarea{font-size:16px}
@@ -430,7 +512,7 @@ html[data-skin] dialog .actions{position:sticky;bottom:0;z-index:3;margin:14px -
   <div class="top">
     <h1><img class="logo" src="icona.png" alt="">Model Kit Dataverse</h1>
     <div class="row fit">
-      <select id="skinSel" title="Tema" aria-label="Tema"><option value="classico">Tema: Classico</option><option value="moderno">Tema: Moderno</option><option value="mecha">Tema: Mecha</option><option value="officina">Tema: Officina</option><option value="ibrido">Tema: Ibrido</option></select>
+      <select id="skinSel" title="Tema" aria-label="Tema"><option value="classico">Tema: Classico</option><option value="moderno">Tema: Moderno</option><option value="mecha">Tema: Mecha</option><option value="officina">Tema: Officina</option><option value="ibrido">Tema: Ibrido</option><option value="gundam">Tema: Gundam</option></select>
       <button id="bBm">Bookmarklet</button>
       <button id="bBackup">Backup</button>
       <button class="primary" id="bAdd">+ Aggiungi kit</button>
