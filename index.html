@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Model Kit Dataverse</title>
 <link rel="icon" type="image/png" href="icona.png">
-<script>try{var _s=localStorage.getItem('skin');if(_s)document.documentElement.setAttribute('data-skin',_s)}catch(e){}</script>
+<script>{let s='';try{s=localStorage.getItem('skin')}catch(e){}document.documentElement.setAttribute('data-skin',s||'classico')}</script>
 <style>
 :root{--bg:#f6f5f2;--surface:#fff;--text:#1d1d1b;--muted:#6b6a66;--border:#dcdad4;--accent:#2f5d8a;--accent-text:#fff;--danger:#b3261e;
 --b1:#e4e2dc;--b2:#dbe8f5;--b3:#dff0df;--b4:#f5e6d3;
@@ -128,6 +128,54 @@ img.logo{background:none;box-shadow:none;border-radius:0;padding:0}
 
 /* ===================== TEMI ===================== */
 #skinSel{width:auto;min-width:0;padding:8px 10px;flex:0 0 auto}
+
+/* ---------- base comune a tutti i temi ---------- */
+:root{color-scheme:light dark}
+main{max-width:1200px}
+select{appearance:none;-webkit-appearance:none;text-overflow:ellipsis;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23858b96' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;background-repeat:no-repeat!important;background-position:right 9px center!important;background-size:14px!important}
+html select,html[data-skin] select,#dlg select,#skinSel{padding-right:28px}
+input[type=checkbox]{accent-color:var(--accent);width:18px;height:18px;flex:0 0 auto}
+.bar{display:flex;flex-wrap:wrap}
+.bar>#q{flex:1 1 180px;min-width:0}
+.bar>select{flex:1 1 146px;width:auto;min-width:0;font-size:.92rem}
+.grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
+.badge{white-space:nowrap}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.card .img>.ic,.empty .ic{width:52px;height:52px;margin:0;stroke-width:1.25;color:var(--muted);opacity:.55}
+.empty .ic{width:64px;height:64px;display:block;margin:0 auto 12px}
+.s-ordinato{background:color-mix(in srgb,#8b6bc9 20%,var(--surface))}
+#dlg .preview{height:auto;max-height:min(58vh,480px)}
+dialog[open]{animation:entra .22s cubic-bezier(.2,.8,.3,1)}
+dialog[open]::backdrop{animation:sfuma .22s ease-out}
+@keyframes entra{from{opacity:0;transform:translateY(14px) scale(.985)}}
+@keyframes sfuma{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}}
+
+/* ---------- CLASSICO ---------- */
+html[data-skin="classico"]{--bg:#f5f4f0;--surface:#fff;--text:#1b1d21;--muted:#666a72;--border:#e3e1da;--accent:#1f5f99;--accent-text:#fff;--b1:#eceae4;--b2:#dceaf7;--b3:#dcf0df;--b4:#f8e8d0}
+@media (prefers-color-scheme:dark){html[data-skin="classico"]:not([data-theme="light"]){--bg:#131416;--surface:#1c1e21;--text:#eceded;--muted:#9a9ea6;--border:#2d3035;--accent:#7db8ee;--accent-text:#0c1c2b;--b1:#282b30;--b2:#1d3347;--b3:#1d3826;--b4:#423320}}
+html[data-skin="classico"] body{background-image:none}
+html[data-skin="classico"] h1{font-weight:750;letter-spacing:-.03em}
+html[data-skin="classico"] .bar{padding:0;border:0;background:none;box-shadow:none}
+html[data-skin="classico"] input,html[data-skin="classico"] select,html[data-skin="classico"] textarea,html[data-skin="classico"] button,html[data-skin="classico"] a.btn{border-radius:11px}
+html[data-skin="classico"] button,html[data-skin="classico"] a.btn{font-weight:550}
+html[data-skin="classico"] button.primary{box-shadow:none;font-weight:650}
+html[data-skin="classico"] .pill,html[data-skin="classico"] .chips button{border-radius:99px}
+html[data-skin="classico"] .pill{padding:5px 13px}
+html[data-skin="classico"] .grid{gap:18px;grid-template-columns:repeat(auto-fill,minmax(205px,1fr))}
+html[data-skin="classico"] .card{border-radius:18px;box-shadow:none}
+html[data-skin="classico"] .card:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(20,25,35,.13)}
+html[data-skin="classico"] .card:hover img{transform:scale(1.03)}
+html[data-skin="classico"] .card .body{padding:13px 14px 12px}
+html[data-skin="classico"] .brand{font-size:.7rem;letter-spacing:.05em}
+html[data-skin="classico"] .name{font-size:1rem;line-height:1.3}
+html[data-skin="classico"] .badge{padding:3px 10px;font-weight:600}
+html[data-skin="classico"] .editbtn{border:0;border-radius:50%;background:transparent}
+html[data-skin="classico"] .editbtn:hover{background:var(--b1)}
+html[data-skin="classico"] dialog{border-radius:22px}
+html[data-skin="classico"] dialog::backdrop{background:rgba(15,17,21,.5);backdrop-filter:blur(5px)}
+html[data-skin="classico"] #photoPanel{border:0;border-radius:16px}
 
 /* ---------- MODERNO ---------- */
 html[data-skin="moderno"]{--bg:#f4f5f9;--surface:#fff;--text:#0f172a;--muted:#64748b;--border:#e6e8ef;--accent:#4f46e5;--accent-text:#fff;--b1:#eef0f6;--b2:#e0e7ff;--b3:#dcfce7;--b4:#fef3c7}
@@ -328,6 +376,7 @@ html .top .row button,html[data-skin] .top .row button,html .top .row select,htm
 #bView,#bFilt{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;padding:0 12px;min-height:40px;white-space:nowrap}
 .bar>select{display:none;flex:1 1 calc(50% - 4px);min-width:0}
 .bar.open>select{display:block}
+#bView .ic{margin:0;width:20px;height:20px}
 #bFilt.on{border-color:var(--accent);color:var(--accent)}
 body.vlist .grid,html[data-skin] body.vlist .grid{grid-template-columns:1fr;gap:8px}
 body.vlist .card,html[data-skin] body.vlist .card{flex-direction:row;align-items:stretch}
@@ -337,17 +386,36 @@ body.vlist .scale,html[data-skin] body.vlist .scale{font-size:.52rem;top:3px;pad
 body.vlist .scale.grade,html[data-skin] body.vlist .scale.grade{padding:1px 4px 1px 6px}
 body.vlist .bootleg,html[data-skin] body.vlist .bootleg{display:none}
 body.vlist .card::before,html[data-skin] body.vlist .card::before{width:4px;height:auto;bottom:0;right:auto}
+html[data-skin="classico"] .bar{padding:0}
+html[data-skin="classico"] .card .img{margin:0}
+html[data-skin="classico"] body.vlist .card .img{margin:6px;border-radius:12px}
+html[data-skin] .top .row{flex-wrap:nowrap;width:100%}
+html[data-skin] .top .row>*{flex:1 1 auto;padding-left:8px;padding-right:8px;letter-spacing:0;white-space:nowrap}
+html[data-skin] .top .row>#skinSel{padding-right:24px}
+/* aggiungi kit: sempre a portata di pollice */
+main{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+html[data-skin] .top #bAdd{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:20;min-height:52px;padding:0 20px;font-size:.92rem;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+/* finestre che salgono dal basso */
+html[data-skin] dialog{width:100%;max-width:100%;max-height:92dvh;margin:auto 0 0;border-width:1px 0 0;border-radius:22px 22px 0 0;padding:16px 16px 0}
+html[data-skin="mecha"] dialog{border-radius:0;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
+#dlg,#dView{width:100%;max-height:92dvh;padding:16px 16px 0}
+html[data-skin] dialog .actions{position:sticky;bottom:0;z-index:3;margin:14px -16px 0;padding:10px 16px calc(12px + env(safe-area-inset-bottom,0px));background:var(--surface);border-top:1px solid var(--border)}
+/* 16px: sotto questa misura iPhone ingrandisce la pagina quando si scrive */
+#dlg input,#dlg select,#dlg textarea{font-size:16px}
+@keyframes entra{from{transform:translateY(100%)}}
 }
 #lock{position:fixed;inset:0;z-index:100;background:var(--bg);display:grid;place-items:center;padding:20px}
 #lock[hidden]{display:none}
 #lockF{width:min(340px,90vw);display:grid;gap:12px;text-align:center}
 #lockF h1{font-size:1.2rem;margin:0}.lockimg{width:96px;height:96px;margin:0 auto;object-fit:contain}
-#lockF input[type=password]{padding:12px;font-size:1rem}.lockr{font-size:.85rem;color:var(--muted)}
+#lockF h1{display:block}
+#lockF input[type=password]{padding:13px 14px;font-size:1rem}#lockF button{min-height:48px}
+.lockr{display:flex;align-items:center;justify-content:center;gap:8px;margin:0;font-size:.9rem;color:var(--muted);cursor:pointer}
 #lockM{min-height:1.2em;color:var(--danger);font-size:.9rem}
 </style>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<meta name="theme-color" content="#15171c">
+<meta name="theme-color" content="#15171c" id="themeCol">
 <meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Model Kit">
 <meta name="robots" content="noindex,nofollow">
@@ -380,7 +448,7 @@ body.vlist .card::before,html[data-skin] body.vlist .card::before{width:4px;heig
     <select id="sort"><option value="new">Più recenti</option><option value="brand">Marca A-Z</option><option value="name">Nome A-Z</option><option value="scale">Scala</option></select>
   </div>
   <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" style="display:none"><div style="font-size:3rem">📦</div>Nessun kit trovato. Premi «+ Aggiungi kit» per iniziare.</div>
+  <div class="empty" id="empty" style="display:none"></div>
 </main>
 
 <dialog id="dView">
@@ -635,6 +703,9 @@ const ICONS={
  costruzione:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a2 2 0 0 0 2.8 2.8l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
  finito:'<circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/>',
  wishlist:'<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+ matita:'<path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4"/>',
+ griglia:'<path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/>',
+ lista:'<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>',
  plus:'<path d="M12 5v14M5 12h14"/>',
  bookmark:'<path d="M6 3h12v18l-6-4-6 4z"/>',
  backup:'<path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14"/>',
@@ -667,7 +738,7 @@ function render(){
   list.forEach(k=>{
     const c=document.createElement('div');c.className='card';c.tabIndex=0;c.setAttribute('role','button');c.onclick=()=>showKit(k);c.onkeydown=e=>{if(e.key==='Enter'&&e.target===c)showKit(k)};
     const im=document.createElement('div');im.className='img';
-    if(k.photo){const i=document.createElement('img');setImgSrc(i,k.photo);i.alt='';i.loading='lazy';i.onload=()=>{if(i.naturalHeight>i.naturalWidth)i.classList.add('portrait')};im.append(i)}else im.textContent='📦';
+    if(k.photo){const i=document.createElement('img');setImgSrc(i,k.photo);i.alt='';i.loading='lazy';i.onload=()=>{if(i.naturalHeight>i.naturalWidth)i.classList.add('portrait')};im.append(i)}else im.innerHTML=ico('scatola');
     if(k.scale){const sc=document.createElement('span');sc.className='scale';sc.textContent=k.scale;im.append(sc)}
     if(k.grade&&k.grade!=='NG'){const gc=document.createElement('span');gc.className='scale grade';gc.textContent=k.grade;im.append(gc)}
     if(k.bootleg){const bt=document.createElement('span');bt.className='bootleg';bt.textContent='Bootleg'+(k.code?' · '+k.code:'');im.append(bt)}
@@ -677,11 +748,12 @@ function render(){
     const m=document.createElement('div');m.className='meta';m.textContent=k.bootleg&&k.copyOf?'≈ '+k.copyOf:(k.notes||'').slice(0,70);
     const bd=document.createElement('span');bd.className='badge s-'+k.status;bd.innerHTML=ico(k.status);bd.append(ST[k.status]);
     const ft=document.createElement('div');ft.className='foot';
-    const eb=document.createElement('button');eb.type='button';eb.className='editbtn';eb.title='Modifica';eb.setAttribute('aria-label','Modifica');eb.innerHTML=ico('costruzione');eb.onclick=e=>{e.stopPropagation();openKit(k)};eb.onkeydown=e=>e.stopPropagation();
+    const eb=document.createElement('button');eb.type='button';eb.className='editbtn';eb.title='Modifica';eb.setAttribute('aria-label','Modifica');eb.innerHTML=ico('matita');eb.onclick=e=>{e.stopPropagation();openKit(k)};eb.onkeydown=e=>e.stopPropagation();
     ft.append(bd,eb);
     b.append(br,n,m,ft);c.append(im,b);g.append(c);
   });
   $('#empty').style.display=list.length?'none':'block';
+  $('#empty').innerHTML=ico('scatola')+(kits.length?'Nessun kit corrisponde alla ricerca o ai filtri.':'Il catalogo è vuoto. Premi «Aggiungi kit» per iniziare.');
   if(typeof filtCount==='function')filtCount();
   const cnt=x=>kits.filter(k=>k.status===x).length;
   const st=$('#stats');st.innerHTML='';
@@ -766,7 +838,7 @@ document.addEventListener('paste',e=>{
 ['q','fStato','fScala','fMarca','fGrado','fBoot','sort'].forEach(id=>$('#'+id).addEventListener('input',render));
 { // telefono: filtri richiudibili e vista griglia/lista
   const bf=document.createElement('button'),bv=document.createElement('button');bf.type=bv.type='button';bf.id='bFilt';bv.id='bView';
-  const setV=l=>{document.body.classList.toggle('vlist',l);bv.textContent=l?'\u25a6':'\u2630';bv.title=bv.ariaLabel=l?'Vista a griglia':'Vista a lista'};
+  const setV=l=>{document.body.classList.toggle('vlist',l);bv.innerHTML=ico(l?'griglia':'lista');bv.title=bv.ariaLabel=l?'Vista a griglia':'Vista a lista'};
   let l=false;try{l=localStorage.getItem('vista')==='lista'}catch(e){}setV(l);
   bv.onclick=()=>{const n=!document.body.classList.contains('vlist');setV(n);try{localStorage.setItem('vista',n?'lista':'griglia')}catch(e){}};
   bf.onclick=()=>$('.bar').classList.toggle('open');
@@ -856,11 +928,13 @@ $('#bImport').onclick=async()=>{
 
 (async()=>{
   const ss=$('#skinSel');ss.value=document.documentElement.getAttribute('data-skin')||'classico';if(!ss.value)ss.value='classico';
-  ss.onchange=()=>{document.documentElement.setAttribute('data-skin',ss.value);try{localStorage.setItem('skin',ss.value)}catch(e){}};
+  const barCol=()=>{$('#themeCol').content=getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()};barCol();
+  matchMedia('(prefers-color-scheme:dark)').addEventListener('change',barCol);
+  ss.onchange=()=>{document.documentElement.setAttribute('data-skin',ss.value);barCol();try{localStorage.setItem('skin',ss.value)}catch(e){}};
   const sel=$('#fStatus'),fs=$('#fStato');
   Object.entries(ST).forEach(([v,t])=>{sel.append(new Option(t,v));fs.append(new Option(t,v))});
   $('#bAdd').innerHTML=ico('plus')+'Aggiungi kit';$('#bBm').innerHTML=ico('bookmark')+'Bookmarklet';$('#bBackup').innerHTML=ico('backup')+'Backup';
-  $('#vEdit').innerHTML=ico('costruzione')+'Modifica';
+  $('#vEdit').innerHTML=ico('matita')+'Modifica';
   Object.entries(GRADI).forEach(([v,t])=>{$('#fGrade').append(new Option(t,v));$('#fGrado').append(new Option(t,v))});
   ['1/144','1/100','1/72','1/48','1/35','1/32','1/24'].forEach(v=>{const b=document.createElement('button');b.type='button';b.textContent=v;b.onclick=()=>{$('#fScale').value=v};$('#chips').append(b)});
   const startApp=async()=>{
