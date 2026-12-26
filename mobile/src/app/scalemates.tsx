@@ -29,8 +29,8 @@ export default function Scalemates() {
     ? 'https://www.scalemates.com/search.php?fkSECTION%5B%5D=Kits&q=' + encodeURIComponent(q.endsWith('*') ? q : q + '*')
     : 'https://www.scalemates.com/search.php'));
   const web = useRef<WebView<object>>(null), chiesto = useRef(false);
-  const [page, setPage] = useState({ url: start, back: false, loading: true }), [msg, setMsg] = useState('');
-  const kit = isKitUrl(page.url), esiste = kit && !passaggio.perModulo ? findByUrl(engine.get().kits, page.url) : undefined;
+  const [page, setPage] = useState({ url: start, back: false, loading: true }), [msg, setMsg] = useState(''), [errore, setErrore] = useState(false);
+  const kit = !errore && isKitUrl(page.url), esiste = kit && !passaggio.perModulo ? findByUrl(engine.get().kits, page.url) : undefined;
 
   useEffect(() => {
     if (!page.back) return;
@@ -54,9 +54,13 @@ export default function Scalemates() {
       <WebView<object> ref={web} source={{ uri: start }} style={{ flex: 1 }} originWhitelist={['https://*']} setSupportMultipleWindows={false} allowFileAccess={false}
         onNavigationStateChange={(n) => { setMsg(''); setPage({ url: n.url, back: n.canGoBack, loading: !!n.loading }); }}
         onMessage={(e) => ricevi(e.nativeEvent.data, e.nativeEvent.url)}
-        onError={() => setMsg('Pagina non raggiungibile: controlla la connessione.')} />
+        onLoadStart={() => setErrore(false)} onError={() => setErrore(true)}
+        renderError={() => <View style={{ position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, alignItems: 'center', justifyContent: 'center', gap: 14, padding: 24, backgroundColor: c.bg }}>
+          <Nota>Pagina non raggiungibile: controlla la connessione.</Nota>
+          <Btn t="Riprova" onPress={() => web.current?.reload()} />
+        </View>} />
       <View style={{ padding: 12, paddingBottom: i.bottom + 12, gap: 8, backgroundColor: c.surface, borderTopWidth: 1, borderColor: c.border }}>
-        <Nota>{msg || (esiste ? 'Questo kit è già nel catalogo.' : kit ? (page.loading ? 'Carico la scheda…' : 'Scheda pronta.') : 'Cerca il kit e apri la sua scheda.')}</Nota>
+        <Nota>{errore ? 'Scalemates non si apre.' : msg || (esiste ? 'Questo kit è già nel catalogo.' : kit ? (page.loading ? 'Carico la scheda…' : 'Scheda pronta.') : 'Cerca il kit e apri la sua scheda.')}</Nota>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <IconBtn n="indietro" label="Pagina precedente" disabled={!page.back} onPress={() => web.current?.goBack()} />
           {esiste
