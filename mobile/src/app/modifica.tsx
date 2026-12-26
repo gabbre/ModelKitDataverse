@@ -1,7 +1,7 @@
 import * as Clipboard from 'expo-clipboard';
 import { ImageManipulator, SaveFormat } from 'expo-image-manipulator';
 import * as ImagePicker from 'expo-image-picker';
-import { router, Stack, useLocalSearchParams, useNavigation, usePreventRemove } from 'expo-router';
+import { router, Stack, useLocalSearchParams, usePreventRemove } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { KeyboardAvoidingView, ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -19,7 +19,7 @@ const daKit = (k?: Kit): Modulo => (k ? {
 
 export default function Modifica() {
   const { id } = useLocalSearchParams<{ id?: string }>();
-  const i = useSafeAreaInsets(), nav = useNavigation();
+  const i = useSafeAreaInsets();
   const [orig] = useState(() => engine.get().kits.find((k) => k.id === id));
   const [m, setM] = useState<Modulo>(() => daKit(orig));
   const [msg, setMsg] = useState(''), [wait, setWait] = useState(false), [fatto, setFatto] = useState(false);
@@ -27,9 +27,10 @@ export default function Modifica() {
   const up = (p: Partial<Modulo>) => setM((x) => ({ ...x, ...p }));
   const cambiato = JSON.stringify(m) !== JSON.stringify(daKit(orig));
 
-  usePreventRemove(cambiato && !fatto, ({ data }) => {
+  const [esce, setEsce] = useState(false);
+  usePreventRemove(cambiato && !fatto && !esce, ({ repeat }) => {
     void chiedi({ titolo: 'Uscire senza salvare?', testo: 'Le modifiche a questo kit andranno perse.', ok: 'Esci', annulla: 'Resta', pericolo: true })
-      .then((si) => { if (si) nav.dispatch(data.action); });
+      .then((si) => { if (si) { setEsce(true); repeat(); } });
   });
   // si esce solo dopo che il blocco qui sopra e' stato tolto
   useEffect(() => { if (fatto) { if (id && !engine.get().kits.some((k) => k.id === id)) router.dismissAll(); else router.back(); } }, [fatto, id]);
