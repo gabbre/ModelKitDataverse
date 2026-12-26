@@ -14,8 +14,14 @@ cifratura del sito.
 npm install
 npm test && npm run typecheck
 npm run web                                   # anteprima nel browser (senza Scalemates)
-MK_KEY_PASS=… scripts/apk.sh chiave.jks model-kit.apk
+scripts/compila.sh && MK_KEY_PASS=… scripts/firma.sh chiave.jks model-kit.apk
 ```
 
-Per ogni nuova versione aumenta `version` e `android.versionCode` in `app.json`. La chiave di firma non va mai messa nel
-repository, che è pubblico.
+## Nuove versioni
+
+Aumenta `version` e `android.versionCode` in `app.json`. Quando la modifica arriva in `main`, GitHub Actions
+(`.github/workflows/app-android.yml`) prova, compila, firma e pubblica la release `app-v<versione>`. Se quella
+versione è già pubblicata non fa nulla.
+
+Servono due Secrets nel repository: `MK_KEYSTORE_BASE64` (il file `.jks` in base64) e `MK_KEY_PASS` (la password).
+La chiave non va mai messa tra i file: il repository è pubblico.
