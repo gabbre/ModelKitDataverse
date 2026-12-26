@@ -8,6 +8,8 @@ declare class MkNative extends NativeModule<{ onShared: (e: { text: string }) =>
   sha1(data: string): Promise<string>;
   /** null se non ci sono bordi bianchi da togliere */
   trimWhite(image: string): Promise<string | null>;
+  /** vuoto prima di Android 12 */
+  systemColors(): Record<string, string>;
   takeShared(): string | null;
 }
 

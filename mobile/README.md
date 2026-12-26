@@ -3,7 +3,7 @@
 App nativa (React Native + Expo) per lo stesso catalogo del sito: legge e scrive i file cifrati nel ramo `dati`,
 con la stessa password. Funziona anche offline: le modifiche restano in coda e partono quando torna la rete.
 
-- `src/app/`: schermate; `src/ui/`: tema e componenti
+- `src/app/`: schermate; `src/ui/`: componenti Material 3 e colori (`temi.ts` dal sito, `ruoli.ts` li adatta)
 - `src/lib/engine.ts`: accesso, catalogo, coda di salvataggio e foto; `src/lib/kit.ts`: regole dei kit
 - `modules/mk-native/`: codice Kotlin per cifratura, ritaglio dei bordi bianchi e testo ricevuto da «Condividi»
 

@@ -3,7 +3,7 @@ import { Linking, ScrollView, StyleSheet, Text, useWindowDimensions, View } from
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { engine, passaggio, useCatalog } from '../../lib/app';
 import { GRADI, isKitUrl, ST, type Status } from '../../lib/kit';
-import { Btn, Etichetta, Foto, Nota, Scelta } from '../../ui/base';
+import { Btn, Fab, Foto, Nota, Riquadro, Scelta } from '../../ui/base';
 import { useTema } from '../../ui/tema';
 
 export default function VediKit() {
@@ -11,27 +11,33 @@ export default function VediKit() {
   const { c } = useTema(), i = useSafeAreaInsets(), { height } = useWindowDimensions();
   const k = useCatalog().kits.find((x) => x.id === id);
   if (!k) return <View style={{ padding: 24 }}><Nota>Questo kit non è più nel catalogo.</Nota></View>;
-  const tags = [k.scale, GRADI[k.grade || 'NG'] || k.grade, k.bootleg ? 'Bootleg' : ''].filter(Boolean) as string[];
+  const dati = [['Marca', k.brand], ['Codice', k.code], ['Scala', k.scale], ['Grado', k.grade && k.grade !== 'NG' ? GRADI[k.grade] || k.grade : '']].filter(([, v]) => v);
   return (
-    <ScrollView contentContainerStyle={{ paddingBottom: i.bottom + 24 }}>
-      <Stack.Screen options={{ title: k.brand || 'Kit' }} />
-      {!!k.photo && <Foto path={k.photo} fit="contain" style={{ width: '100%', height: Math.min(420, height * 0.45) }} />}
-      <View style={{ padding: 16 }}>
-        <Text style={{ color: c.muted, fontSize: 14 }}>{[k.brand, k.code].filter(Boolean).join(' · ')}</Text>
-        <Text accessibilityRole="header" selectable style={{ color: c.text, fontSize: 24, fontWeight: '800', marginTop: 2 }}>{k.name || '(senza nome)'}</Text>
-        <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 }}>
-          {tags.map((t) => <Text key={t} style={[s.tag, { color: c.text, backgroundColor: c.b1 }]}>{t}</Text>)}
-        </View>
+    <View style={{ flex: 1 }}>
+      <Stack.Screen options={{ title: '' }} />
+      <ScrollView contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: i.bottom + 96 }}>
+        {!!k.photo && <Foto path={k.photo} fit="contain" style={{ width: '100%', height: Math.min(420, height * 0.38), borderRadius: 28 }} />}
+        <Text accessibilityRole="header" selectable style={{ color: c.text, fontSize: 28, lineHeight: 36, marginTop: 18 }}>{k.name || '(senza nome)'}</Text>
+        {k.bootleg && <View style={[s.boot, { backgroundColor: c.danger }]}><Text style={{ color: c.surface, fontSize: 13, fontWeight: '600' }}>{k.copyOf ? 'Bootleg di ' + k.copyOf : 'Bootleg'}</Text></View>}
         <Scelta<Status> label="Stato" value={k.status} onChange={(status) => { if (status !== k.status) void engine.save({ ...k, status }); }}
-          items={(Object.keys(ST) as Status[]).map((v) => ({ v, t: ST[v] }))} />
-        {k.bootleg && !!k.copyOf && <><Etichetta t="Bootleg di" /><Text selectable style={{ color: c.text, fontSize: 16 }}>{k.copyOf}</Text></>}
-        {!!k.notes && <><Etichetta t="Note" /><Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 23 }}>{k.notes}</Text></>}
-        <View style={{ gap: 10, marginTop: 24 }}>
-          <Btn t="Modifica" icon="matita" kind="primary" onPress={() => { passaggio.bozza = null; router.push({ pathname: '/modifica', params: { id: k.id } }); }} />
-          {isKitUrl(k.url) && <Btn t="Apri su Scalemates" onPress={() => void Linking.openURL(k.url!)} />}
-        </View>
-      </View>
-    </ScrollView>
+          items={(Object.keys(ST) as Status[]).map((v) => ({ v, t: ST[v], icon: v }))} />
+        {!!dati.length && <Riquadro style={s.dati}>
+          {dati.map(([t, v]) => <View key={t} style={{ width: '50%', paddingVertical: 8, paddingRight: 12 }}>
+            <Text style={{ color: c.muted, fontSize: 13 }}>{t}</Text>
+            <Text selectable style={{ color: c.text, fontSize: 16, marginTop: 2 }}>{v}</Text>
+          </View>)}
+        </Riquadro>}
+        {!!k.notes && <Riquadro style={{ marginTop: 12 }}>
+          <Text style={{ color: c.muted, fontSize: 13 }}>Note</Text>
+          <Text selectable style={{ color: c.text, fontSize: 16, lineHeight: 24, marginTop: 4 }}>{k.notes}</Text>
+        </Riquadro>}
+        {isKitUrl(k.url) && <Btn t="Apri su Scalemates" kind="outlined" style={{ marginTop: 20 }} onPress={() => void Linking.openURL(k.url!)} />}
+      </ScrollView>
+      <Fab t="Modifica" icon="matita" onPress={() => { passaggio.bozza = null; router.push({ pathname: '/modifica', params: { id: k.id } }); }} />
+    </View>
   );
 }
-const s = StyleSheet.create({ tag: { fontSize: 13, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 99, overflow: 'hidden' } });
+const s = StyleSheet.create({
+  boot: { alignSelf: 'flex-start', marginTop: 10, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 8 },
+  dati: { marginTop: 22, paddingVertical: 8, flexDirection: 'row', flexWrap: 'wrap' },
+});

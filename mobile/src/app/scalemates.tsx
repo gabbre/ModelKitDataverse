@@ -1,11 +1,10 @@
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef, useState } from 'react';
 import { BackHandler, View } from 'react-native';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { engine, passaggio } from '../lib/app';
 import { findByUrl, isKitUrl, isScalemates, type Scheda } from '../lib/kit';
-import { Btn, IconBtn, Nota } from '../ui/base';
+import { BarraSotto, Btn, IconBtn, Nota } from '../ui/base';
 import { useTema } from '../ui/tema';
 
 // Legge la scheda aperta: stessa logica del bookmarklet del sito.
@@ -24,7 +23,7 @@ const str = (v: unknown) => (typeof v === 'string' ? v : '');
 
 export default function Scalemates() {
   const { url, q } = useLocalSearchParams<{ url?: string; q?: string }>();
-  const { c } = useTema(), i = useSafeAreaInsets();
+  const { c } = useTema();
   const [start] = useState(() => (isKitUrl(url) ? url! : q
     ? 'https://www.scalemates.com/search.php?fkSECTION%5B%5D=Kits&q=' + encodeURIComponent(q.endsWith('*') ? q : q + '*')
     : 'https://www.scalemates.com/search.php'));
@@ -66,7 +65,7 @@ export default function Scalemates() {
           <Nota>Pagina non raggiungibile: controlla la connessione.</Nota>
           <Btn t="Riprova" onPress={() => web.current?.reload()} />
         </View>} />
-      <View style={{ padding: 12, paddingBottom: i.bottom + 12, gap: 8, backgroundColor: c.surface, borderTopWidth: 1, borderColor: c.border }}>
+      <BarraSotto>
         <Nota>{errore ? 'Scalemates non si apre.' : msg || (esiste ? 'Questo kit è già nel catalogo.' : kit ? (page.loading ? 'Carico la scheda…' : 'Scheda pronta.') : 'Cerca il kit e apri la sua scheda.')}</Nota>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <IconBtn n="indietro" label="Pagina precedente" disabled={!page.back} onPress={() => web.current?.goBack()} />
@@ -75,7 +74,7 @@ export default function Scalemates() {
             : <Btn t={passaggio.perModulo ? 'Usa questi dati' : 'Aggiungi al catalogo'} icon="plus" kind="primary" disabled={!kit || page.loading} style={{ flex: 1 }}
               onPress={leggi} />}
         </View>
-      </View>
+      </BarraSotto>
     </View>
   );
 }

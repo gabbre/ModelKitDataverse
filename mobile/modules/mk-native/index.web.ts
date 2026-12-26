@@ -48,6 +48,7 @@ export default {
     return [...new Uint8Array(await crypto.subtle.digest('SHA-1', b64(data)))].map((x) => x.toString(16).padStart(2, '0')).join('');
   },
   async trimWhite(_image: string): Promise<string | null> { return null; },
+  systemColors(): Record<string, string> { return {}; },
   takeShared(): string | null { return null; },
   addListener(_name: string, _fn: (e: { text: string }) => void) { return { remove() {} }; },
 };

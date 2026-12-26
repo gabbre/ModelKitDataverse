@@ -2,7 +2,7 @@
   "expo": {
     "name": "Model Kit",
     "slug": "model-kit-dataverse",
-    "version": "1.0.1",
+    "version": "1.1.0",
     "scheme": "modelkit",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -13,7 +13,7 @@
     ],
     "android": {
       "package": "com.gabbre.modelkit",
-      "versionCode": 2,
+      "versionCode": 3,
       "allowBackup": false,
       "predictiveBackGestureEnabled": false,
       "adaptiveIcon": {

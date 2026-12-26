@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
 import android.graphics.Color
+import android.os.Build
 import android.util.Base64
 import expo.modules.kotlin.exception.CodedException
 import expo.modules.kotlin.modules.Module
@@ -57,6 +58,20 @@ class MkNativeModule : Module() {
           .compress(Bitmap.CompressFormat.JPEG, 82, out)
         b64(out.toByteArray())
       }
+    }
+
+    // Colori ricavati dallo sfondo del telefono (Android 12+): "a1_600" -> "#rrggbb"
+    Function("systemColors") {
+      val res = appContext.reactContext?.resources
+      if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || res == null) return@Function emptyMap<String, String>()
+      val families = mapOf("a1" to "accent1", "a2" to "accent2", "n1" to "neutral1", "n2" to "neutral2")
+      val tones = listOf(0, 10, 50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000)
+      families.flatMap { (short, name) ->
+        tones.mapNotNull { tone ->
+          val id = res.getIdentifier("system_${name}_$tone", "color", "android")
+          if (id == 0) null else "${short}_$tone" to "#%06x".format(res.getColor(id, null) and 0xFFFFFF)
+        }
+      }.toMap()
     }
 
     Function("takeShared") { takeShared(appContext.currentActivity?.intent) }
