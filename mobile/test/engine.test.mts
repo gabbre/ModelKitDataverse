@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import native from '../modules/mk-native/index.web.ts';
 import { createEngine, type Storage } from '../src/lib/engine.ts';
 import { detectGrade, filterKits, findByUrl, isScalemates, NO_FILTERS, parseBackup, parseUrl, type Kit } from '../src/lib/kit.ts';
+import { contrasto, daTema } from '../src/ui/ruoli.ts';
+import { TEMI } from '../src/ui/temi.ts';
 import { sito } from './sito.mjs';
 
 const SALT = 'YwGMb/AmCjpRumlfTe3r5A==', PW = 'prova però ✓', ITER = 1000;
@@ -134,4 +136,14 @@ test('regole dei kit', () => {
   assert.deepEqual(filterKits(ks, NO_FILTERS).map((k) => k.id), ['b', 'a']);
   assert.deepEqual(filterKits(ks, { ...NO_FILTERS, sort: 'scale' }).map((k) => k.id), ['a', 'b']);
   assert.deepEqual(filterKits(ks, { ...NO_FILTERS, boot: 'no' }).map((k) => k.id), ['a']);
+});
+
+test('i testi si leggono in tutti i temi, chiari e scuri', () => {
+  for (const [nome, t] of Object.entries(TEMI)) for (const modo of ['light', 'dark'] as const) {
+    const c = daTema(t[modo], modo === 'dark');
+    const coppie = { testo: [c.text, c.containerHigh], attenuato: [c.muted, c.containerHigh], attenuatoScheda: [c.muted, c.card], accento: [c.accent, c.container],
+      primario: [c.accentText, c.accent], fab: [c.onPrimaryContainer, c.primaryContainer], tonale: [c.onSecondaryContainer, c.secondaryContainer], errore: [c.danger, c.container],
+      bootleg: [c.surface, c.danger], b1: [c.text, c.b1], b2: [c.text, c.b2], b3: [c.text, c.b3], b4: [c.text, c.b4] };
+    for (const [k, [a, b]] of Object.entries(coppie)) assert.ok(contrasto(a, b) >= 4.45, `${nome} ${modo} ${k}: ${contrasto(a, b).toFixed(2)}`);
+  }
 });

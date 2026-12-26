@@ -2,11 +2,12 @@ import { router, Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef } from 'react';
-import { Alert, AppState } from 'react-native';
+import { AppState } from 'react-native';
 import MkNative from '../../modules/mk-native';
 import { engine, passaggio, useCatalog } from '../lib/app';
 import { findByUrl, findKitUrl } from '../lib/kit';
 import { Accesso } from '../ui/Accesso';
+import { chiedi, Dialogo } from '../ui/Dialogo';
 import { TemaProvider, useTema } from '../ui/tema';
 
 SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -14,7 +15,7 @@ SplashScreen.preventAutoHideAsync().catch(() => {});
 /** Link arrivato da "Condividi": apre il kit se c'e' gia', altrimenti la scheda da cui aggiungerlo. */
 function apriCondiviso(testo: string) {
   const url = findKitUrl(testo);
-  if (!url) return Alert.alert('Link non riconosciuto', 'Condividi la pagina di un kit di Scalemates.');
+  if (!url) return void chiedi({ titolo: 'Link non riconosciuto', testo: 'Condividi la pagina di un kit di Scalemates.', ok: 'Ho capito' });
   const k = findByUrl(engine.get().kits, url);
   passaggio.perModulo = null;
   if (k) router.push({ pathname: '/kit/[id]', params: { id: k.id } });
@@ -49,7 +50,7 @@ function Schermate() {
       <StatusBar style={dark ? 'light' : 'dark'} />
       {phase === 'chiuso' ? <Accesso /> : (
         <Stack screenOptions={{
-          headerStyle: { backgroundColor: c.surface }, headerTintColor: c.text, headerShadowVisible: false,
+          headerStyle: { backgroundColor: c.bg }, headerTintColor: c.text, headerTitleStyle: { fontSize: 22, fontWeight: '400' }, headerShadowVisible: false,
           contentStyle: { backgroundColor: c.bg },
         }}>
           <Stack.Screen name="index" options={{ headerShown: false }} />
@@ -59,6 +60,7 @@ function Schermate() {
           <Stack.Screen name="impostazioni" options={{ title: 'Impostazioni' }} />
         </Stack>
       )}
+      <Dialogo />
     </>
   );
 }
