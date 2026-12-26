@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import native from '../modules/mk-native/index.web.ts';
 import { createEngine, type Storage } from '../src/lib/engine.ts';
-import { detectGrade, filterKits, findByUrl, NO_FILTERS, parseBackup, parseUrl, type Kit } from '../src/lib/kit.ts';
+import { detectGrade, filterKits, findByUrl, isScalemates, NO_FILTERS, parseBackup, parseUrl, type Kit } from '../src/lib/kit.ts';
 import { sito } from './sito.mjs';
 
 const SALT = 'YwGMb/AmCjpRumlfTe3r5A==', PW = 'prova però ✓', ITER = 1000;
@@ -127,6 +127,7 @@ test('backup con foto nel testo', async () => {
 
 test('regole dei kit', () => {
   assert.deepEqual(parseUrl('https://www.scalemates.com/kits/tamiya-35216-tiger-i--123'), { brand: 'Tamiya', code: '35216', name: 'Tiger I' });
+  assert.ok(isScalemates('https://www.scalemates.com')); assert.ok(!isScalemates('https://www.scalemates.com.altro.it')); assert.ok(!isScalemates('http://www.scalemates.com'));
   assert.equal(detectGrade('HG 1/144 Aerial'), 'HG'); assert.equal(detectGrade('Tiger I'), 'NG');
   const ks = [kit('a', { url: 'https://www.scalemates.com/kits/x-1-y--1', scale: '1/35', added: 1 }), kit('b', { scale: '1/144', bootleg: true, added: 2 })];
   assert.equal(findByUrl(ks, 'https://www.scalemates.com/kits/X-1-y--1/?q=1')?.id, 'a');

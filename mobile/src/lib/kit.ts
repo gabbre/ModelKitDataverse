@@ -32,6 +32,8 @@ export const SCALE = ['1/144', '1/100', '1/72', '1/48', '1/35', '1/32', '1/24'];
 
 export const newId = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 export const isKitUrl = (u?: string | null) => /^https:\/\/(www\.)?scalemates\.com\/kits\/[^/?#]/i.test(u || '');
+/** Android indica solo l'origine del messaggio (https://www.scalemates.com), non l'indirizzo della pagina. */
+export const isScalemates = (origin?: string) => /^https:\/\/(www\.)?scalemates\.com(\/|$)/i.test(origin || '');
 export const findKitUrl = (t: string) => t.match(/https:\/\/(www\.)?scalemates\.com\/kits\/\S+/i)?.[0] ?? null;
 export const normUrl = (u?: string) => (u || '').split('#')[0].split('?')[0].replace(/\/$/, '').toLowerCase();
 export const findByUrl = (kits: Kit[], u: string) => kits.find((k) => k.url && normUrl(k.url) === normUrl(u));

@@ -4,7 +4,7 @@ import { BackHandler, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { WebView } from 'react-native-webview';
 import { engine, passaggio } from '../lib/app';
-import { findByUrl, isKitUrl, type Scheda } from '../lib/kit';
+import { findByUrl, isKitUrl, isScalemates, type Scheda } from '../lib/kit';
 import { Btn, IconBtn, Nota } from '../ui/base';
 import { useTema } from '../ui/tema';
 
@@ -28,7 +28,7 @@ export default function Scalemates() {
   const [start] = useState(() => (isKitUrl(url) ? url! : q
     ? 'https://www.scalemates.com/search.php?fkSECTION%5B%5D=Kits&q=' + encodeURIComponent(q.endsWith('*') ? q : q + '*')
     : 'https://www.scalemates.com/search.php'));
-  const web = useRef<WebView<object>>(null), chiesto = useRef(false);
+  const web = useRef<WebView<object>>(null), chiesto = useRef<ReturnType<typeof setTimeout> | null>(null);
   const [page, setPage] = useState({ url: start, back: false, loading: true }), [msg, setMsg] = useState(''), [errore, setErrore] = useState(false);
   const kit = !errore && isKitUrl(page.url), esiste = kit && !passaggio.perModulo ? findByUrl(engine.get().kits, page.url) : undefined;
 
@@ -38,12 +38,19 @@ export default function Scalemates() {
     return () => h.remove();
   }, [page.back]);
 
+  useEffect(() => () => { if (chiesto.current) clearTimeout(chiesto.current); }, []);
+  const leggi = () => {
+    if (chiesto.current) clearTimeout(chiesto.current);
+    setMsg('Leggo la scheda…');
+    chiesto.current = setTimeout(() => { chiesto.current = null; setMsg('La scheda non risponde: ricarica la pagina e riprova.'); }, 8000);
+    web.current?.injectJavaScript(LEGGI);
+  };
   const ricevi = (testo: string, da: string) => {
-    // si accetta solo la risposta alla nostra richiesta, dalla scheda di un kit
-    if (!chiesto.current || !isKitUrl(da)) return;
-    chiesto.current = false;
+    // si accetta solo la risposta alla nostra richiesta, da una pagina di Scalemates
+    if (!chiesto.current || !isScalemates(da)) return;
+    clearTimeout(chiesto.current); chiesto.current = null;
     let d: Record<string, unknown>;
-    try { d = JSON.parse(testo); } catch { return; }
+    try { d = JSON.parse(testo); } catch { return setMsg('Non riesco a leggere questa scheda.'); }
     if (!isKitUrl(str(d.url))) return setMsg('Non riesco a leggere questa scheda.');
     const s: Scheda = { url: str(d.url), brand: str(d.brand), code: str(d.code), name: str(d.name), scale: str(d.scale), photo: /^data:image\/jpeg;base64,/.test(str(d.photo)) ? str(d.photo) : undefined };
     if (passaggio.perModulo) { passaggio.perModulo(s); passaggio.perModulo = null; router.back(); } else { passaggio.bozza = s; router.replace('/modifica'); }
@@ -66,7 +73,7 @@ export default function Scalemates() {
           {esiste
             ? <Btn t="Apri il kit" kind="primary" style={{ flex: 1 }} onPress={() => router.replace({ pathname: '/kit/[id]', params: { id: esiste.id } })} />
             : <Btn t={passaggio.perModulo ? 'Usa questi dati' : 'Aggiungi al catalogo'} icon="plus" kind="primary" disabled={!kit || page.loading} style={{ flex: 1 }}
-              onPress={() => { chiesto.current = true; web.current?.injectJavaScript(LEGGI); }} />}
+              onPress={leggi} />}
         </View>
       </View>
     </View>
